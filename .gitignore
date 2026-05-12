@@ -1,0 +1,17 @@
+
+*.obj
+*.exe
+*.pdb
+*.ilk
+*.exp
+*.lib
+
+build/
+out/
+
+.zed/
+.vs/
+*.user
+
+
+*.csv
