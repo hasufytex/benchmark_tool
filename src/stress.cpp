@@ -39,18 +39,44 @@
  * Без Admin права SetPriorityClass(REALTIME) мълчаливо се проваля
  * и процесът остава с HIGH_PRIORITY_CLASS.
  */
-void set_thread_priority(bool realtime)
+bool set_thread_priority(bool realtime)
 {
 	HANDLE hProc = GetCurrentProcess();
 	HANDLE hThread = GetCurrentThread();
 
-	if (realtime) {
-		SetPriorityClass(hProc, REALTIME_PRIORITY_CLASS);
-		SetThreadPriority(hThread, THREAD_PRIORITY_TIME_CRITICAL);
-	} else {
-		SetPriorityClass(hProc, NORMAL_PRIORITY_CLASS);
-		SetThreadPriority(hThread, THREAD_PRIORITY_NORMAL);
-	}
+	DWORD want_class =
+	    realtime ? REALTIME_PRIORITY_CLASS : NORMAL_PRIORITY_CLASS;
+	int want_thread =
+	    realtime ? THREAD_PRIORITY_TIME_CRITICAL : THREAD_PRIORITY_NORMAL;
+
+	SetPriorityClass(hProc, want_class);
+	SetThreadPriority(hThread, want_thread);
+
+	// Четем обратно: без Admin права REALTIME тихо става HIGH
+	return GetPriorityClass(hProc) == want_class &&
+	       GetThreadPriority(hThread) == want_thread;
+}
+
+/*
+ * realtime_available()
+ *
+ * Проверява дали процесът наистина може да получи REALTIME приоритет.
+ *
+ * Без Admin права SetPriorityClass(REALTIME) връща успех, но Windows
+ * тихо задава HIGH_PRIORITY_CLASS — върнатата стойност не казва нищо.
+ * Затова задаваме REALTIME, четем обратно с GetPriorityClass и
+ * възстановяваме първоначалния клас.
+ */
+bool realtime_available()
+{
+	HANDLE hProc = GetCurrentProcess();
+	DWORD original = GetPriorityClass(hProc);
+
+	SetPriorityClass(hProc, REALTIME_PRIORITY_CLASS);
+	bool ok = GetPriorityClass(hProc) == REALTIME_PRIORITY_CLASS;
+
+	SetPriorityClass(hProc, original);
+	return ok;
 }
 
 // ────────────────────────────────────────────────────────────

@@ -7,7 +7,8 @@
 #include <thread>
 #include <vector>
 
-void set_thread_priority(bool realtime);
+bool set_thread_priority(bool realtime);
+bool realtime_available();
 void set_thread_affinity(int core_index);
 
 class StressEngine

@@ -98,6 +98,11 @@ int main(int argc, char *argv[])
 	printf("Продължителност на сценарий: %d s\n", duration_s);
 	printf("Резултатите се записват в: jitter_results.csv\n\n");
 
+	if (!realtime_available())
+		printf("ВНИМАНИЕ: REALTIME приоритет не е наличен — "
+		       "стартирай като Администратор.\n"
+		       "  Сценарий 3 и 4 ще работят с HIGH приоритет.\n\n");
+
 	timer_init(); // timeBeginPeriod(1) — задължително преди измерването
 
 	// ── Четири сценария
