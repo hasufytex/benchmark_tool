@@ -1,0 +1,18 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "name": "Debug benchmark_tool",
+            // "C++ (Windows)" debugger, the one for MSVC builds
+            "type": "cppvsdbg",
+            "request": "launch",
+            // Builds the selected CMake preset first, then gives the .exe path
+            "program": "${command:cmake.launchTargetPath}",
+            // Seconds per scenario (2-300, default 10); 2 keeps debug runs short
+            "args": ["2"],
+            "cwd": "${workspaceFolder}",
+            // The program waits for Enter at the end, so it needs a real terminal
+            "console": "integratedTerminal"
+        }
+    ]
+}

@@ -1,0 +1,11 @@
+{
+    // Always build with CMakePresets.json, never CMake Tools "kits"
+    "cmake.useCMakePresets": "always",
+    // Always set up the Visual Studio environment the preset asks for (x64),
+    // even if VS Code was started from a 32-bit Developer prompt
+    "cmake.useVsDeveloperEnvironment": "always",
+    // IntelliSense gets include paths and flags from CMake
+    "C_Cpp.default.configurationProvider": "ms-vscode.cmake-tools",
+    // Hide the "Run C/C++ File" button; it compiles only the open file
+    "C_Cpp.debugShortcut": false
+}
