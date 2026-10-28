@@ -81,7 +81,8 @@ void append_csv(const char *path, const JitterResult &r, const ScenarioInfo &s)
 			   "min_us,avg_us,max_us,stddev_us,p99_us,violations,"
 			   "samples\n");
 
-	fprintf(f, "%s,%s,%s,%d,%.1f,%.1f,%.1f,%.1f,%.1f,%ld,%zu\n", s.name,
+	// Имената на сценариите съдържат запетаи — затова са в кавички
+	fprintf(f, "\"%s\",%s,%s,%d,%.1f,%.1f,%.1f,%.1f,%.1f,%ld,%zu\n", s.name,
 		s.realtime ? "REALTIME" : "NORMAL", s.stress ? "YES" : "NO",
 		s.period_ms, r.min_us, r.avg_us, r.max_us, r.stddev_us,
 		r.p99_us, r.violations, r.samples_us.size());
